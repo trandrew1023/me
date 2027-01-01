@@ -1,7 +1,7 @@
 {
   "files": {
-    "main.css": "/me/static/css/main.62fc662c.css",
-    "main.js": "/me/static/js/main.2659dad2.js",
+    "main.css": "/me/static/css/main.9681b18a.css",
+    "main.js": "/me/static/js/main.237926cd.js",
     "static/js/787.ee95881d.chunk.js": "/me/static/js/787.ee95881d.chunk.js",
     "static/media/20181021_064059.jpg": "/me/static/media/20181021_064059.454c05de3d2d6a53785d.jpg",
     "static/media/Poster-sdmay20-42.jpg": "/me/static/media/Poster-sdmay20-42.ba1212198f2562012def.jpg",
@@ -25,12 +25,12 @@
     "static/media/clock.png": "/me/static/media/clock.086cb6463eac50d77602.png",
     "static/media/resume.pdf": "/me/static/media/resume.c48f4929b2cb14928ade.pdf",
     "index.html": "/me/index.html",
-    "main.62fc662c.css.map": "/me/static/css/main.62fc662c.css.map",
-    "main.2659dad2.js.map": "/me/static/js/main.2659dad2.js.map",
+    "main.9681b18a.css.map": "/me/static/css/main.9681b18a.css.map",
+    "main.237926cd.js.map": "/me/static/js/main.237926cd.js.map",
     "787.ee95881d.chunk.js.map": "/me/static/js/787.ee95881d.chunk.js.map"
   },
   "entrypoints": [
-    "static/css/main.62fc662c.css",
-    "static/js/main.2659dad2.js"
+    "static/css/main.9681b18a.css",
+    "static/js/main.237926cd.js"
   ]
 }
