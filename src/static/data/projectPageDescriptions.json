@@ -31,10 +31,6 @@
       {
         "description": "The app allows users to join or create new organizations (like a Farm) and different places (such as a coop) to save and track customizable statistics.",
         "key": 1
-      },
-      {
-        "description": "This app is still under development but is deployed using Heroku's free dynos so you can check it out if you like (may take a bit to load at first).",
-        "key": 2
       }
     ],
     "img": "https://firebasestorage.googleapis.com/v0/b/personal-site-bc899.appspot.com/o/images%2Fhen.png?alt=media&token=776813ab-7df6-4249-8dc2-8a436fd83d05",

@@ -1,39 +1,48 @@
 [
   {
+    "title": "Backend engineering",
     "list": {
-      "Java": "Java"
-    },
-    "title": "Languages I Have Most Experience With:"
-  },
-  {
-    "list": {
-      "HTML": "HTML/CSS",
-      "JavaScript": "JavaScript",
-      "Python": "Python",
-      "SQL": "SQL"
-    },
-    "title": "Other Languages I've Used:"
-  },
-  {
-    "list": {
-      "Android": "Android",
-      "Django": "Django",
-      "Docker": "Docker",
-      "Firebase": "Firebase",
-      "Git": "Git",
-      "JAX-RS": "JAX-RS",
-      "JBehave": "JBehave",
-      "JUnit": "JUnit",
-      "Jira": "Jira",
-      "Maven": "Maven",
-      "MySQL": "MySQL",
-      "Oracle Database": "Oracle Database",
-      "Postgres": "Postgres",
-      "React": "React",
-      "Serenity": "Serenity",
+      "Java": "Java",
+      "REST API design": "REST API design",
       "Spring": "Spring",
-      "Swagger": "Swagger"
-    },
-    "title": "Tools/Technologies I've Used:"
+      "JAX-RS": "JAX-RS"
+    }
+  },
+  {
+    "title": "Integration and data",
+    "list": {
+      "Oracle Integration Cloud": "Oracle Integration Cloud",
+      "X12 EDI": "X12 EDI",
+      "SQL": "SQL",
+      "Oracle Database": "Oracle Database",
+      "PostgreSQL": "PostgreSQL"
+    }
+  },
+  {
+    "title": "Testing and delivery",
+    "list": {
+      "JUnit": "JUnit",
+      "Integration testing": "Integration testing",
+      "Production troubleshooting": "Production troubleshooting",
+      "Maven": "Maven",
+      "Git": "Git",
+      "Docker": "Docker"
+    }
+  },
+  {
+    "title": "Additional technologies",
+    "list": {
+      "JavaScript": "JavaScript",
+      "React": "React",
+      "Python": "Python",
+      "HTML/CSS": "HTML/CSS"
+    }
+  },
+  {
+    "title": "Domain experience",
+    "list": {
+      "Perioperative workflows": "Perioperative workflows",
+      "Clinical inventory": "Clinical inventory"
+    }
   }
 ]

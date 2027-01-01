@@ -2,7 +2,7 @@
   {
     "date": "November 2018 - May 2020",
     "list": [
-      "ETG is the Computer, Electric, and Software Engineering\\'s resource for classes, research, and labs.",
+      "Provided technical support for engineering classes, research, and labs.",
       "Provided equipment and guidance for classes.",
       "Managed and rebuilt department computers and equipment.",
       "Managed and recruited for lab monitoring team."
@@ -21,16 +21,42 @@
     "position": "Software Intern"
   },
   {
-    "date": "July 2020 - Present",
+    "date": "July 2020 - October 2022",
     "list": [
-      "Support/developed clinical inventory management (supply chain) applications.",
-      "Developed Java (8) services to find and manage items used by different teams and for a new mobile application.",
-      "Debugged/deployed fixes within legacy code to improve client experience.",
-      "Learned and implemented code that follows strict standards such as barcodes, NDCs, and EDI.",
-      "Contributed to team/API documentation."
+      "Developed Java services for clinical inventory search and item management, including support for a mobile application.",
+      "Maintained clinical supply chain software and worked with barcode, National Drug Code (NDC), and EDI standards."
     ],
     "location": "Kansas City, Missouri",
     "name": "Cerner Corporation",
     "position": "Software Engineer"
+  },
+  {
+    "date": "October 2022 - March 2024",
+    "list": [
+      "Continued developing clinical inventory software after the transition from Cerner to Oracle Health.",
+      "Built an open-source X12 EDI translator that gave the team a simpler way to generate purchase order test files."
+    ],
+    "name": "Oracle",
+    "position": "Software Developer"
+  },
+  {
+    "date": "March 2024 - November 2026",
+    "list": [
+      "Led design and implementation for ambulatory surgery workflows, partnering with the Orders team to deliver draft surgery requests, procedure order integration, and surgical case services.",
+      "Led the design and implementation of APIs and cloud integration for enterprise item data synchronization. Supported client onboarding and resolved rollout issues.",
+      "Brought a paginated inventory transactions API into production, partnering with platform engineers to resolve access and deployment issues.",
+      "Improved purchase order import diagnostics with service-layer logging and troubleshooting guides, and mentored engineers joining the team."
+    ],
+    "name": "Oracle",
+    "position": "Software Developer II"
+  },
+  {
+    "date": "November 2026 - Present",
+    "list": [
+      "Backend engineering for perioperative and clinical inventory workflows at Oracle Health."
+    ],
+    "location": "United States · Remote",
+    "name": "Oracle",
+    "position": "Senior Software Application Engineer"
   }
 ]

@@ -1,72 +1,76 @@
-import { grey } from '@mui/material/colors';
-import { createTheme, ThemeProvider } from '@mui/material/styles';
-import { React, useState } from 'react';
-import { HashRouter, Route, Routes } from 'react-router-dom';
-import Blog from './components/Blog';
-import DarkModeToggleButton from './components/DarkModeToggleButton';
+import React, { useEffect, useState } from 'react';
 import Footer from './components/Footer';
 import Header from './components/Header';
 import Home from './components/Home';
-import MobileNavbar from './components/MobileNavbar';
-import Portfolio from './components/Portfolio';
-import ProjectPage from './components/ProjectPage';
+import Photography from './components/Photography';
 import Projects from './components/Projects';
 import Resume from './components/Resume';
+import projects from './static/data/projects.json';
+
+const sectionAliases = new Map([
+  ['#/', 'top'],
+  ['#/projects', 'projects'],
+  ['#/resume', 'resume'],
+  ['#/portfolio', 'photography'],
+  ['#creative', 'photography'],
+  ['#/blog', 'top'],
+]);
+
+function getFragmentAlias(hash) {
+  if (!hash.startsWith('#/project/')) return sectionAliases.get(hash);
+
+  try {
+    const name = decodeURIComponent(hash.slice('#/project/'.length).split('?')[0]);
+    const project = projects.find((entry) => entry.name === name);
+    return project ? `project-${project.key}` : 'projects';
+  } catch {
+    return 'projects';
+  }
+}
+
+function followFragment() {
+  const { hash } = window.location;
+  const aliasId = getFragmentAlias(hash);
+  const id = aliasId || hash.slice(1);
+  const target = document.getElementById(id);
+
+  if (!target) return;
+  if (aliasId) window.history.replaceState(null, '', `#${id}`);
+
+  const details = target.querySelector('details');
+  if (id.startsWith('project-') && details) details.open = true;
+  target.scrollIntoView();
+}
 
 function App() {
   const [darkMode, setDarkMode] = useState(
-    localStorage.getItem('dark-mode-pref') === null
-      ? 'light'
-      : localStorage.getItem('dark-mode-pref'),
+    () => localStorage.getItem('dark-mode-pref') === 'dark',
   );
-  const theme = createTheme({
-    palette: {
-      mode: darkMode,
-      primary: {
-        main: darkMode === 'dark' ? grey[100] : grey[900],
-      },
-      secondary: {
-        main: darkMode === 'dark' ? grey[100] : grey[900],
-      },
-    },
-  });
+
+  useEffect(() => {
+    followFragment();
+    window.addEventListener('hashchange', followFragment);
+    return () => window.removeEventListener('hashchange', followFragment);
+  }, []);
 
   const toggleDarkMode = () => {
-    const newMode = darkMode === 'dark' ? 'light' : 'dark';
-    setDarkMode(newMode);
-    localStorage.setItem('dark-mode-pref', newMode);
+    const next = !darkMode;
+    localStorage.setItem('dark-mode-pref', next ? 'dark' : 'light');
+    setDarkMode(next);
   };
 
   return (
-    <HashRouter>
-      <ThemeProvider theme={theme}>
-        {window.innerWidth >= 540 ? (
-          <Header
-            darkModeToggle={
-              <DarkModeToggleButton
-                darkMode={darkMode}
-                toggleDarkMode={toggleDarkMode}
-              />
-            }
-          />
-        ) : (
-          <DarkModeToggleButton
-            darkMode={darkMode}
-            toggleDarkMode={toggleDarkMode}
-          />
-        )}
-        <Routes>
-          <Route path="/" element={<Home />} />
-          <Route path="/resume" element={<Resume />} />
-          <Route path="/projects" element={<Projects />} />
-          <Route path="/project/:name" element={<ProjectPage />} />
-          <Route path="/portfolio" element={<Portfolio reset />} />
-          <Route path="/blog" element={<Blog />} />
-          <Route path="*" element={<Home />} />
-        </Routes>
-        {window.innerWidth < 540 ? <MobileNavbar /> : <Footer />}
-      </ThemeProvider>
-    </HashRouter>
+    <div className="site" id="top" data-theme={darkMode ? 'dark' : 'light'}>
+      <a className="skip-link" href="#main-content">Skip to content</a>
+      <Header darkMode={darkMode} toggleDarkMode={toggleDarkMode} />
+      <main className="container" id="main-content" tabIndex={-1}>
+        <Home />
+        <Photography />
+        <Resume />
+        <Projects />
+      </main>
+      <Footer />
+    </div>
   );
 }
 

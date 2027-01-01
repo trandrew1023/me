@@ -9,7 +9,7 @@
   },
   {
     "alt": "Chicken",
-    "description": "Web application to manage poutry farms. The app is currently deployed with free Heroku dynos so it may take a bit to load.",
+    "description": "Web application for tracking poultry farms, coops, and day-to-day records.",
     "img": "../static/images/hen.png",
     "key": 1,
     "name": "aCOUPlefarms",

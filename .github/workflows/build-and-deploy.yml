@@ -20,6 +20,9 @@ jobs:
         run: npm install
 
       - name: 🏗️ Build
+        env:
+          REACT_APP_SUPABASE_URL: ${{ vars.REACT_APP_SUPABASE_URL }}
+          REACT_APP_SUPABASE_PUBLISHABLE_KEY: ${{ vars.REACT_APP_SUPABASE_PUBLISHABLE_KEY }}
         run: npm run build
 
       - name: 🚀 Deploy to GitHub Pages
