@@ -2,6 +2,7 @@ import React, { useRef, useState } from 'react';
 import CardArtwork from '../shutter/CardArtwork';
 import CardPicker from '../shutter/CardPicker';
 import CommunityAlbum from '../shutter/CommunityAlbum';
+import FlipPhoto from '../shutter/FlipPhoto';
 import { starterCards } from '../shutter/catalog';
 
 const panels = [
@@ -75,8 +76,10 @@ export default function LogicCanvas() {
         <span>AND gate</span>
       </div>
       <div className="viewfinder" data-focused={focus}>
-        <CardArtwork key={`${card.id}:${card.image}`} card={card} alt={`${card.name} card`} />
-        <div className="viewfinder-target" aria-hidden="true" />
+        <div className="viewfinder-card">
+          <CardArtwork key={`${card.id}:${card.image}`} card={card} alt={`${card.name} card`} />
+          <div className="viewfinder-target" aria-hidden="true" />
+        </div>
         <span className="viewfinder-status" aria-hidden="true">
           {focus ? 'Focus locked' : 'Soft focus'}
         </span>
@@ -151,9 +154,9 @@ export default function LogicCanvas() {
             className="shutter-panel-content"
             hidden={activePanel !== 'field-note'}
           >
-            <p role="status" aria-atomic="true">
-              {outputHigh ? card.note : 'Take a photo to reveal its field note.'}
-            </p>
+            {outputHigh ? (
+              <FlipPhoto key={shots} noteId="shutter-captured-note" card={card} note={card.note} />
+            ) : <p>Take a photo to reveal its field note.</p>}
             <button
               type="button"
               onClick={() => {

@@ -19,7 +19,7 @@ include a link to the original card page. The four starter printings and
 Pulsing Aura Bonsly #168 use the artwork supplied with the portfolio.
 
 Anyone can browse the shared Album. Visitors sign in to submit a favorite card
-for approval. The AND gate takes a photo and reveals a field note. Starter
+for approval. The AND gate takes a photo that can be flipped to reveal a field note. Starter
 cards have handwritten notes. Other notes are generated in the browser from
 the card name and printing ID. Visitors can leave the note field blank to
 use that default or write their own message for approval. To connect the shared Album, set up a Supabase project.
