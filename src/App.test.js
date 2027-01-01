@@ -53,7 +53,7 @@ test('takes one photo each time both camera inputs go high', () => {
   userEvent.click(shutter);
   expect(result).toHaveTextContent('1 AND 1 = 1');
   expect(result).toHaveTextContent('Photo 1 captured');
-  expect(screen.getByText(pikachuNote)).toBeInTheDocument();
+  expect(screen.getByRole('button', { name: 'Flip Pikachu' })).toBeInTheDocument();
 
   userEvent.click(focus);
   expect(result).toHaveTextContent('0 AND 1 = 0');
@@ -63,18 +63,28 @@ test('takes one photo each time both camera inputs go high', () => {
   expect(result).toHaveTextContent('Photo 2 captured');
 });
 
-test('reveals a field note without creating a personal album', () => {
+test('flips the captured photo to reveal its note and resets on the next capture', () => {
   render(<App />);
   userEvent.click(screen.getByRole('button', { name: 'Focus' }));
   userEvent.click(screen.getByRole('button', { name: 'Shutter' }));
 
-  expect(screen.getByText(pikachuNote)).toBeVisible();
+  const photo = screen.getByRole('button', { name: 'Flip Pikachu' });
+  const back = screen.getByText(pikachuNote).closest('.album-photo-back');
+  expect(back).toHaveAttribute('aria-hidden', 'true');
+  userEvent.click(photo);
+  expect(photo).toHaveAccessibleName('Flip back Pikachu');
+  expect(back).toHaveAttribute('aria-hidden', 'false');
+  userEvent.click(photo);
+  expect(back).toHaveAttribute('aria-hidden', 'true');
+  userEvent.click(photo);
   expect(screen.getAllByText('Album', { exact: true })).toHaveLength(1);
   expect(screen.queryByText('Photo album')).not.toBeInTheDocument();
   expect(localStorage.getItem('shutter-album-v2:guest')).toBeNull();
 
   userEvent.click(screen.getByRole('button', { name: 'Shutter' }));
   expect(screen.queryByText(pikachuNote)).not.toBeInTheDocument();
+  userEvent.click(screen.getByRole('button', { name: 'Shutter' }));
+  expect(screen.getByRole('button', { name: 'Flip Pikachu' })).toHaveAttribute('aria-expanded', 'false');
 });
 
 test('cycles cards in both directions and resets the gate when switching', () => {
@@ -209,7 +219,10 @@ test('loads the Untapped artwork for Dual Fusion #18 when TCGdex lacks the set',
     userEvent.click(screen.getByRole('button', { name: 'Focus' }));
     userEvent.click(screen.getByRole('button', { name: 'Shutter' }));
     const panel = screen.getByRole('region', { name: 'Cards and notes' });
-    expect(within(panel).getByRole('status')).toHaveTextContent(/Charizard/);
+    const photo = within(panel).getByRole('button', { name: 'Flip Charizard' });
+    userEvent.click(photo);
+    expect(within(photo).getByText(/Charizard.+[.!]$/).closest('.album-photo-back'))
+      .toHaveAttribute('aria-hidden', 'false');
   } finally {
     global.fetch = originalFetch;
   }

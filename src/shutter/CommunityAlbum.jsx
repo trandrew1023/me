@@ -1,7 +1,7 @@
 import PropTypes from 'prop-types';
 import React, { useEffect, useState } from 'react';
 import AlbumSignIn from './AlbumSignIn';
-import CardArtwork from './CardArtwork';
+import FlipPhoto from './FlipPhoto';
 import { normalizeCard } from './catalog';
 import supabase from './supabase';
 
@@ -31,41 +31,17 @@ async function listEntries(lastEntry) {
 }
 
 function CommunityPhoto({ entry }) {
-  const [flipped, setFlipped] = useState(false);
   const card = normalizeCard(entry.card);
   if (!card) return null;
 
   return (
-    <button
-      className="flip-photo community-photo"
-      type="button"
-      aria-label={`${flipped ? 'Flip back' : 'Flip'} ${card.name} by ${entry.display_name}`}
-      aria-controls={`community-note-${entry.id}`}
-      aria-expanded={flipped}
-      onClick={() => setFlipped((previous) => !previous)}
-    >
-      <span className="album-photo-window">
-        <span className="album-photo-turn" data-flipped={flipped}>
-          <span className="album-photo-front" aria-hidden={flipped}>
-            <CardArtwork card={card} alt={`${card.name} card`} />
-          </span>
-          <span
-            className="album-photo-back"
-            id={`community-note-${entry.id}`}
-            aria-hidden={!flipped}
-          >
-            <strong>{entry.hidden_message?.trim() ? entry.display_name : 'Field note'}</strong>
-            <span>{albumNote(entry, card)}</span>
-          </span>
-        </span>
-      </span>
-      <span className="album-photo-meta">
-        <strong>{card.name}</strong>
-        <span>{`${card.set} #${card.number}`}</span>
-        <span className="community-credit">{`By ${entry.display_name}`}</span>
-        <span className="flip-photo-hint">{flipped ? 'Flip back' : 'Flip photo'}</span>
-      </span>
-    </button>
+    <FlipPhoto
+      noteId={`community-note-${entry.id}`}
+      card={card}
+      credit={entry.display_name}
+      noteTitle={entry.hidden_message?.trim() ? entry.display_name : 'Field note'}
+      note={albumNote(entry, card)}
+    />
   );
 }
 
