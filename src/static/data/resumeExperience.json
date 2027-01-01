@@ -34,6 +34,8 @@
     "date": "October 2022 - March 2024",
     "list": [
       "Continued developing clinical inventory software after the transition from Cerner to Oracle Health.",
+      "Helped build a new X12 EDI 855 workflow that created missing purchase orders and acknowledged incoming transactions.",
+      "Implemented shelf label printing in Cerner Millennium for inventory items at a selected location or locator.",
       "Built an open-source X12 EDI translator that gave the team a simpler way to generate purchase order test files."
     ],
     "name": "Oracle",
@@ -53,7 +55,7 @@
   {
     "date": "November 2026 - Present",
     "list": [
-      "Backend engineering for perioperative and clinical inventory workflows at Oracle Health."
+      "Design and build backend services for perioperative workflows and clinical inventory at Oracle Health."
     ],
     "location": "United States · Remote",
     "name": "Oracle",
