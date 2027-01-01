@@ -17,6 +17,7 @@ export default function Photography() {
               Get in touch
             </a>
           </div>
+          <p className="photo-gear">My go-to setup is a Lumix S5IIX with the Lumix S 24–60mm f/2.8.</p>
         </div>
         <div className="photo-illustration" aria-hidden="true">
           <div className="photo-viewfinder">
