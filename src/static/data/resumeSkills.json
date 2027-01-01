@@ -5,6 +5,7 @@
       "Java": "Java",
       "REST API design": "REST API design",
       "Spring": "Spring",
+      "Spring Boot": "Spring Boot",
       "JAX-RS": "JAX-RS"
     }
   },
@@ -15,6 +16,8 @@
       "X12 EDI": "X12 EDI",
       "SQL": "SQL",
       "Oracle Database": "Oracle Database",
+      "Oracle SQL Developer": "Oracle SQL Developer",
+      "MySQL": "MySQL",
       "PostgreSQL": "PostgreSQL"
     }
   },
@@ -43,6 +46,18 @@
     "list": {
       "Perioperative workflows": "Perioperative workflows",
       "Clinical inventory": "Clinical inventory"
+    }
+  },
+  {
+    "title": "Media skills",
+    "list": {
+      "Video editing": "Video editing"
+    }
+  },
+  {
+    "title": "Languages",
+    "list": {
+      "Vietnamese": "Vietnamese (limited working proficiency)"
     }
   }
 ]
